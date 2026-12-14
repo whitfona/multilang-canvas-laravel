@@ -31,6 +31,12 @@ class CanvasController
                 'rust' => env('CANVAS_RUST_URL', '#'),
                 'go' => env('CANVAS_GO_URL', '#'),
             ],
+            'ai' => [
+                'enabled' => (bool) config('ai.providers.laravel-cloud.key'),
+                'models' => collect(GuessController::MODELS)
+                    ->map(fn (array $model, string $id) => ['id' => $id, ...$model])
+                    ->values(),
+            ],
             'reverb' => config('broadcasting.default') === 'reverb' ? [
                 'key' => config('broadcasting.connections.reverb.key'),
                 'host' => config('broadcasting.connections.reverb.options.host'),

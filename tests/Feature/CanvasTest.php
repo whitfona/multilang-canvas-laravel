@@ -28,4 +28,13 @@ class CanvasTest extends TestCase
             'points' => [[10, 10]],
         ])->assertUnprocessable()->assertJsonValidationErrors('brush');
     }
+
+    public function test_a_model_outside_the_allowed_list_is_rejected(): void
+    {
+        $this->postJson('/api/guesses', [
+            'clientId' => 'c1',
+            'model' => 'claude-opus-5-5',
+            'image' => 'data:image/png;base64,iVBORw0KGgo=',
+        ])->assertUnprocessable()->assertJsonValidationErrors('model');
+    }
 }
