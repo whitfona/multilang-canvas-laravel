@@ -14,7 +14,7 @@ class CanvasController
 {
     private const STROKES_KEY = 'canvas:strokes';
 
-    private const STROKE_TTL_MS = 60000;
+    private const STROKE_TTL_MS = 10000;
 
     private const CHANNEL = 'canvas';
 
