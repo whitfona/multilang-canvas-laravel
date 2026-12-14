@@ -88,6 +88,17 @@ class CanvasController
         return response()->json(['stroke' => $stroke], 201);
     }
 
+    public function clear(Request $request): JsonResponse
+    {
+        $input = $request->validate(['clientId' => ['required', 'string', 'max:64']]);
+
+        Redis::del(self::STROKES_KEY);
+
+        $this->broadcast('canvas.cleared', [...$input, 'adapter' => 'php']);
+
+        return response()->json(null, 202);
+    }
+
     public function cursor(Request $request): JsonResponse
     {
         $input = $request->validate([

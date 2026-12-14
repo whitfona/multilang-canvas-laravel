@@ -37,4 +37,16 @@ class CanvasTest extends TestCase
             'image' => 'data:image/png;base64,iVBORw0KGgo=',
         ])->assertUnprocessable()->assertJsonValidationErrors('model');
     }
+
+    public function test_clearing_the_canvas_removes_every_stroke(): void
+    {
+        $this->postJson('/api/strokes', [
+            'clientId' => 'c1', 'brush' => 'round', 'color' => '#f53003', 'width' => 8, 'points' => [[10, 10]],
+        ])->assertCreated();
+        $this->getJson('/api/strokes')->assertJsonCount(1, 'strokes');
+
+        $this->deleteJson('/api/strokes', ['clientId' => 'c2'])->assertAccepted();
+
+        $this->getJson('/api/strokes')->assertJsonCount(0, 'strokes');
+    }
 }
