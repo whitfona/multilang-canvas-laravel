@@ -1,4 +1,4 @@
-# Laravel Cloud Canvas: Laravel PHP
+# Laravel Toronto Meetup Demo: Laravel PHP
 
 A shared, realtime drawing canvas for demoing Laravel Cloud. This repo is the **Laravel PHP** backend, built with Laravel 13 on PHP. Together with its two sibling repos, it serves the same page from Laravel PHP, Laravel Rust, and Laravel Go, and all three share one Valkey cache and one Reverb WebSocket app, so a stroke drawn on any backend appears on all of them.
 
